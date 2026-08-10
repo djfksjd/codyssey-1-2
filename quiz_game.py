@@ -66,6 +66,41 @@ class QuizGame:
                 return value
             print("⚠️ 빈 값은 입력할 수 없습니다. 내용을 입력하세요.")
 
+    def play_quizzes(self):
+        """저장된 모든 퀴즈를 차례로 출제하고 점수를 계산한다."""
+        if not self.quizzes:
+            print("⚠️ 등록된 퀴즈가 없습니다. 먼저 퀴즈를 추가해 주세요.")
+            return
+
+        total = len(self.quizzes)
+        correct_count = 0
+        print(f"\n📝 퀴즈를 시작합니다! (총 {total}문제)")
+
+        for number, quiz in enumerate(self.quizzes, start=1):
+            print("\n" + "-" * 40)
+            quiz.display(number)
+            selected = self.read_number("\n정답 입력: ", 1, 4)
+            if quiz.is_correct(selected):
+                correct_count += 1
+                print("✅ 정답입니다!")
+            else:
+                correct_choice = quiz.choices[quiz.answer - 1]
+                print(f"❌ 오답입니다. 정답은 {quiz.answer}번, {correct_choice}입니다.")
+
+        score = round(correct_count / total * 100)
+        print("\n" + "=" * 40)
+        print(f"🏆 결과: {total}문제 중 {correct_count}문제 정답! ({score}점)")
+
+        if self.best_score is None or score > self.best_score["score"]:
+            self.best_score = {
+                "score": score,
+                "correct": correct_count,
+                "total": total,
+            }
+            print("🎉 새로운 최고 점수입니다!")
+            self.save_state()
+        print("=" * 40)
+
     def load_state(self):
         """state.json을 읽고, 읽을 수 없으면 기본 데이터로 복구한다."""
         try:
