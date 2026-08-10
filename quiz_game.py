@@ -17,6 +17,30 @@ class QuizGame:
         self.best_score = None
         self.load_state()
 
+    def run(self):
+        """메뉴 입력에 따라 기능을 실행하다가 안전하게 종료한다."""
+        try:
+            while True:
+                self.show_menu()
+                selected_menu = self.read_number("선택: ", 1, 5)
+
+                if selected_menu == 1:
+                    self.play_quizzes()
+                elif selected_menu == 2:
+                    self.add_quiz()
+                elif selected_menu == 3:
+                    self.list_quizzes()
+                elif selected_menu == 4:
+                    self.show_best_score()
+                else:
+                    self.save_state()
+                    print("\n게임을 종료합니다. 다음에 또 만나요! 👋")
+                    break
+        except (KeyboardInterrupt, EOFError):
+            print("\n\n⚠️ 입력이 중단되었습니다.")
+            self.save_state()
+            print("현재 상태를 저장하고 안전하게 종료합니다. 👋")
+
     @staticmethod
     def show_menu():
         """메인 메뉴를 출력한다."""
