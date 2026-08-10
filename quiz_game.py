@@ -129,6 +129,19 @@ class QuizGame:
             print(f"[{number}] {quiz.question}")
         print("-" * 40)
 
+    def show_best_score(self):
+        """지금까지 저장된 최고 점수를 보여 준다."""
+        print()
+        if self.best_score is None:
+            print("🏆 아직 퀴즈를 푼 기록이 없습니다.")
+            return
+
+        print(
+            f"🏆 최고 점수: {self.best_score['score']}점 "
+            f"({self.best_score['total']}문제 중 "
+            f"{self.best_score['correct']}문제 정답)"
+        )
+
     def load_state(self):
         """state.json을 읽고, 읽을 수 없으면 기본 데이터로 복구한다."""
         try:
