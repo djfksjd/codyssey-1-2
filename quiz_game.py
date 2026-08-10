@@ -17,6 +17,55 @@ class QuizGame:
         self.best_score = None
         self.load_state()
 
+    @staticmethod
+    def show_menu():
+        """메인 메뉴를 출력한다."""
+        print()
+        print("=" * 40)
+        print("        ⚽ 축구선수 퀴즈 게임 ⚽")
+        print("=" * 40)
+        print("1. 퀴즈 풀기")
+        print("2. 퀴즈 추가")
+        print("3. 퀴즈 목록")
+        print("4. 점수 확인")
+        print("5. 종료")
+        print("=" * 40)
+
+    @staticmethod
+    def read_number(prompt, minimum, maximum):
+        """정해진 범위의 숫자를 입력할 때까지 다시 묻는다."""
+        while True:
+            raw_value = input(prompt).strip()
+            if not raw_value:
+                print(
+                    f"⚠️ 빈 값은 입력할 수 없습니다. "
+                    f"{minimum}-{maximum} 사이의 숫자를 입력하세요."
+                )
+                continue
+            try:
+                number = int(raw_value)
+            except ValueError:
+                print(
+                    f"⚠️ 잘못된 입력입니다. "
+                    f"{minimum}-{maximum} 사이의 숫자를 입력하세요."
+                )
+                continue
+            if minimum <= number <= maximum:
+                return number
+            print(
+                f"⚠️ 범위를 벗어났습니다. "
+                f"{minimum}-{maximum} 사이의 숫자를 입력하세요."
+            )
+
+    @staticmethod
+    def read_text(prompt):
+        """앞뒤 공백을 뺀 빈 문자열이 아닌 값을 입력받는다."""
+        while True:
+            value = input(prompt).strip()
+            if value:
+                return value
+            print("⚠️ 빈 값은 입력할 수 없습니다. 내용을 입력하세요.")
+
     def load_state(self):
         """state.json을 읽고, 읽을 수 없으면 기본 데이터로 복구한다."""
         try:
