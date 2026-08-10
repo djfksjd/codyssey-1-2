@@ -101,6 +101,22 @@ class QuizGame:
             self.save_state()
         print("=" * 40)
 
+    def add_quiz(self):
+        """사용자에게 새 퀴즈 정보를 받아 파일에 저장한다."""
+        print("\n📌 새로운 축구선수 퀴즈를 추가합니다.")
+        question = self.read_text("\n문제를 입력하세요: ")
+        choices = []
+        for number in range(1, 5):
+            choice = self.read_text(f"선택지 {number}: ")
+            choices.append(choice)
+        answer = self.read_number("정답 번호 (1-4): ", 1, 4)
+
+        self.quizzes.append(Quiz(question, choices, answer))
+        if self.save_state():
+            print("\n✅ 퀴즈가 추가되고 저장되었습니다!")
+        else:
+            print("\n⚠️ 퀴즈는 추가되었지만 파일에는 저장하지 못했습니다.")
+
     def load_state(self):
         """state.json을 읽고, 읽을 수 없으면 기본 데이터로 복구한다."""
         try:
