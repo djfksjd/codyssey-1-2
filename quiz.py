@@ -8,6 +8,8 @@ class Quiz:
 
     def __init__(self, question, choices, answer):
         question = str(question).strip()
+        if not isinstance(choices, (list, tuple)):
+            raise ValueError("선택지는 리스트 또는 튜플이어야 합니다.")
         choices = [str(choice).strip() for choice in choices]
 
         if not question:
@@ -16,7 +18,11 @@ class Quiz:
             raise ValueError("선택지는 정확히 4개여야 합니다.")
         if any(not choice for choice in choices):
             raise ValueError("선택지는 비어 있을 수 없습니다.")
-        if not isinstance(answer, int) or not 1 <= answer <= self.CHOICE_COUNT:
+        if (
+            isinstance(answer, bool)
+            or not isinstance(answer, int)
+            or not 1 <= answer <= self.CHOICE_COUNT
+        ):
             raise ValueError("정답 번호는 1부터 4 사이의 정수여야 합니다.")
 
         self.question = question

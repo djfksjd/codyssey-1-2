@@ -27,6 +27,12 @@ class QuizTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             Quiz("문제", ["하나", "둘", "셋", "넷"], 5)
 
+    def test_rejects_wrong_data_types(self):
+        with self.assertRaises(ValueError):
+            Quiz("문제", "하나둘셋넷", 1)
+        with self.assertRaises(ValueError):
+            Quiz("문제", ["하나", "둘", "셋", "넷"], True)
+
 
 if __name__ == "__main__":
     unittest.main()
