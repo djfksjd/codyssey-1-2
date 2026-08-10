@@ -68,6 +68,33 @@ class QuizGameTest(unittest.TestCase):
             self.assertEqual(game.best_score["score"], 100)
             self.assertEqual(game.best_score["correct"], 5)
 
+    def test_added_quiz_is_saved(self):
+        with tempfile.TemporaryDirectory() as temp_directory:
+            state_path = Path(temp_directory) / "state.json"
+            game = self.make_game(state_path)
+            entered_values = ["새 문제", "하나", "둘", "셋", "넷", "4"]
+
+            with patch("builtins.input", side_effect=entered_values):
+                with redirect_stdout(io.StringIO()):
+                    game.add_quiz()
+
+            loaded_game = self.make_game(state_path)
+            self.assertEqual(len(loaded_game.quizzes), 6)
+            self.assertEqual(loaded_game.quizzes[-1].question, "새 문제")
+
+    def test_keyboard_interrupt_ends_run_safely(self):
+        with tempfile.TemporaryDirectory() as temp_directory:
+            state_path = Path(temp_directory) / "state.json"
+            game = self.make_game(state_path)
+
+            with patch("builtins.input", side_effect=KeyboardInterrupt):
+                output = io.StringIO()
+                with redirect_stdout(output):
+                    game.run()
+
+            self.assertIn("안전하게 종료", output.getvalue())
+            self.assertTrue(state_path.exists())
+
 
 if __name__ == "__main__":
     unittest.main()
