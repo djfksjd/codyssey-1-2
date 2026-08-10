@@ -128,17 +128,43 @@ codyssey-1-2/
 
 게임 전체 흐름을 담당합니다. 퀴즈 목록과 최고 점수를 속성으로 가지며 메뉴, 입력 검사, 퀴즈 진행, 문제 추가, 목록과 점수 출력, JSON 저장과 불러오기를 수행합니다.
 
-## 제출 전 확인할 화면
+## 실행 화면
 
-아래 화면은 직접 실행하고 캡처해 `docs/screenshots/`에 넣으면 됩니다.
+### 개발 환경
 
-- `menu.png`: 프로그램 첫 메뉴
-- `play.png`: 정답 또는 오답과 최종 결과
-- `add_quiz.png`: 새 퀴즈 등록 완료
-- `list.png`: 추가한 문제가 보이는 퀴즈 목록
-- `score.png`: 최고 점수 확인
-- 개발 환경: 편집기 화면, `python3 --version`, Git 설정
-- Git 이력: `git log --oneline --graph --all`
+Python과 Git 버전, Git 사용자 설정, 브랜치 상태를 확인했습니다.
+
+![개발 환경 확인](docs/screenshots/environment.png)
+
+### 메뉴
+
+![퀴즈 게임 메뉴](docs/screenshots/menu.png)
+
+### 퀴즈 추가
+
+![새 퀴즈 추가](docs/screenshots/add_quiz.png)
+
+### 퀴즈 목록
+
+추가한 엘링 홀란 문제까지 총 6개가 표시되는 것을 확인했습니다.
+
+![퀴즈 목록](docs/screenshots/list.png)
+
+### 퀴즈 플레이 결과
+
+6문제를 모두 풀고 100점과 최고 점수 갱신 문구가 출력되는 것을 확인했습니다.
+
+![퀴즈 플레이 결과](docs/screenshots/play.png)
+
+### 최고 점수
+
+![최고 점수 확인](docs/screenshots/score.png)
+
+### Git 커밋 그래프
+
+기능 단위 커밋과 퀴즈 풀기 브랜치 병합 기록을 확인할 수 있습니다.
+
+![Git 커밋 그래프](docs/screenshots/git_log.png)
 
 ## 더 공부할 내용
 
