@@ -207,6 +207,7 @@ class QuizGame:
         try:
             with self.state_path.open("w", encoding="utf-8") as state_file:
                 json.dump(data, state_file, ensure_ascii=False, indent=4)
+                state_file.write("\n")
             return True
         except OSError as error:
             print(f"⚠️ 데이터를 저장하지 못했습니다: {error}")
