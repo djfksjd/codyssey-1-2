@@ -1,0 +1,88 @@
+"""축구선수 퀴즈 게임의 진행과 데이터 저장을 담당한다."""
+
+import json
+from pathlib import Path
+
+from quiz import Quiz
+from quiz_data import create_default_quizzes
+
+
+class QuizGame:
+    """퀴즈 목록과 최고 점수를 관리하는 게임 클래스."""
+
+    def __init__(self, state_path=None):
+        project_root = Path(__file__).resolve().parent
+        self.state_path = Path(state_path) if state_path else project_root / "state.json"
+        self.quizzes = []
+        self.best_score = None
+        self.load_state()
+
+    def load_state(self):
+        """state.json을 읽고, 읽을 수 없으면 기본 데이터로 복구한다."""
+        try:
+            with self.state_path.open("r", encoding="utf-8") as state_file:
+                data = json.load(state_file)
+
+            quiz_items = data["quizzes"]
+            if not isinstance(quiz_items, list):
+                raise ValueError("quizzes 값은 목록이어야 합니다.")
+
+            loaded_quizzes = [Quiz.from_dict(item) for item in quiz_items]
+            loaded_best_score = self._validate_best_score(data.get("best_score"))
+            self.quizzes = loaded_quizzes
+            self.best_score = loaded_best_score
+
+            best_text = (
+                f"최고점수 {self.best_score['score']}점"
+                if self.best_score is not None
+                else "최고점수 없음"
+            )
+            print(
+                f"📂 저장된 데이터를 불러왔습니다. "
+                f"(퀴즈 {len(self.quizzes)}개, {best_text})"
+            )
+        except FileNotFoundError:
+            print("📂 저장 파일이 없어 기본 퀴즈로 시작합니다.")
+            self._reset_to_defaults()
+        except (json.JSONDecodeError, KeyError, TypeError, ValueError, OSError) as error:
+            print(f"⚠️ 저장 파일을 읽을 수 없습니다: {error}")
+            print("기본 퀴즈 데이터로 복구합니다.")
+            self._reset_to_defaults()
+
+    def save_state(self):
+        """현재 퀴즈와 최고 점수를 UTF-8 JSON 파일로 저장한다."""
+        data = {
+            "quizzes": [quiz.to_dict() for quiz in self.quizzes],
+            "best_score": self.best_score,
+        }
+        try:
+            with self.state_path.open("w", encoding="utf-8") as state_file:
+                json.dump(data, state_file, ensure_ascii=False, indent=4)
+            return True
+        except OSError as error:
+            print(f"⚠️ 데이터를 저장하지 못했습니다: {error}")
+            return False
+
+    def _reset_to_defaults(self):
+        """게임 상태를 기본 퀴즈와 미플레이 상태로 되돌린다."""
+        self.quizzes = create_default_quizzes()
+        self.best_score = None
+        self.save_state()
+
+    @staticmethod
+    def _validate_best_score(best_score):
+        """저장된 최고 점수가 올바른 형태인지 확인한다."""
+        if best_score is None:
+            return None
+        if not isinstance(best_score, dict):
+            raise ValueError("best_score 값은 객체 또는 null이어야 합니다.")
+
+        score = best_score.get("score")
+        correct = best_score.get("correct")
+        total = best_score.get("total")
+        values = (score, correct, total)
+        if any(isinstance(value, bool) or not isinstance(value, int) for value in values):
+            raise ValueError("최고 점수 값은 정수여야 합니다.")
+        if not 0 <= score <= 100 or total <= 0 or not 0 <= correct <= total:
+            raise ValueError("최고 점수의 범위가 올바르지 않습니다.")
+        return {"score": score, "correct": correct, "total": total}
