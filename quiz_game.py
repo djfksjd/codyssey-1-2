@@ -117,6 +117,18 @@ class QuizGame:
         else:
             print("\n⚠️ 퀴즈는 추가되었지만 파일에는 저장하지 못했습니다.")
 
+    def list_quizzes(self):
+        """등록된 퀴즈의 번호와 문제를 보여 준다."""
+        if not self.quizzes:
+            print("\n⚠️ 등록된 퀴즈가 없습니다.")
+            return
+
+        print(f"\n📋 등록된 퀴즈 목록 (총 {len(self.quizzes)}개)")
+        print("\n" + "-" * 40)
+        for number, quiz in enumerate(self.quizzes, start=1):
+            print(f"[{number}] {quiz.question}")
+        print("-" * 40)
+
     def load_state(self):
         """state.json을 읽고, 읽을 수 없으면 기본 데이터로 복구한다."""
         try:
